@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXPORT — API 3 Buyer Discovery & Email Marketing Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Backdrop (mobile) -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-row">
+          <div class="brand-logo" aria-hidden="true">
+            <!-- Globe + Singing Bowl icon echoing Slide 01/10 -->
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+              <circle cx="14" cy="10" r="6.5" stroke="#38BDF8" stroke-width="1.8" />
+              <ellipse cx="14" cy="10" rx="3" ry="6.5" stroke="#2DD4BF" stroke-width="1.3" />
+              <line x1="7.5" y1="10" x2="20.5" y2="10" stroke="#2DD4BF" stroke-width="1.3" />
+              <path d="M5 18.5C5.8 22.8 9.2 24.5 14 24.5C18.8 24.5 22.2 22.8 23 18.5H5Z" fill="#D9911A" stroke="#F6C465" stroke-width="1.2" />
+              <line x1="9" y1="26" x2="19" y2="26" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">EXPORT</div>
+            <div class="brand-subtitle">API 3 • Buyer Discovery</div>
+          </div>
+        </div>
+        <div class="brand-tagline">Discover • Qualify • Reach • Track</div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="Dashboard Modules">
+        <div class="nav-section-label">Reporting &amp; Control</div>
+        <button class="nav-item active" data-view="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Overview &amp; Reporting</span>
+        </button>
+
+        <div class="nav-section-label">Pipeline Modules</div>
+        <button class="nav-item" data-view="discovery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>1. Buyer Discovery</span>
+        </button>
+        <button class="nav-item" data-view="buyers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+          <span>2. Buyers &amp; Extractor</span>
+          <span class="nav-badge teal" id="navBuyerCount">0</span>
+        </button>
+        <button class="nav-item" data-view="validation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>3. Email Validation</span>
+          <span class="nav-badge red" id="navInvalidCount">0</span>
+        </button>
+        <button class="nav-item" data-view="classify">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 0 6h-1v1a4 4 0 0 1-8 0v-1H7a3 3 0 0 1 0-6h1V6a4 4 0 0 1 4-4z"/><circle cx="9.5" cy="10" r="1"/><circle cx="14.5" cy="10" r="1"/></svg>
+          <span>4. AI Classification</span>
+          <span class="nav-badge amber" id="navReviewCount">0</span>
+        </button>
+        <button class="nav-item" data-view="campaign">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>5–6. Campaign &amp; PDF</span>
+        </button>
+        <button class="nav-item" data-view="dedupe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          <span>7–8. Dedupe &amp; Sent Log</span>
+          <span class="nav-badge" id="navSentCount">0</span>
+        </button>
+
+        <div class="nav-section-label">System</div>
+        <button class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.66.08 1.24.5 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>9. Settings &amp; Storage</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div>Flat-File Storage Mirror</div>
+        <div class="storage-pill">
+          <strong>buyers.csv</strong>
+          <span id="sidebarBuyersLabel">0 rows</span>
+        </div>
+        <div class="storage-pill">
+          <strong>sent_log.csv</strong>
+          <span id="sidebarSentLabel">0 rows</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="page-heading">
+            <h1 id="topbarTitle">Overview &amp; Reporting</h1>
+            <p id="topbarSubtitle">Singing Bowls &amp; Home Decor — Automated API &amp; Manual Export Workflow</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="demo-chip" title="Seeded with fictional .example demo leads; upload your real CSV anytime.">DEMO DATASET</span>
+          <button class="btn btn-outline btn-sm" id="topUploadCsvBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Upload CSV
+          </button>
+          <button class="btn btn-teal btn-sm" id="topNewCampaignBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Launch Campaign
+          </button>
+        </div>
+      </header>
+
+      <input type="file" id="globalCsvInput" accept=".csv,text/csv" hidden />
+
+      <main class="content">
+        <!-- ===================== VIEW 1: OVERVIEW & REPORTING ===================== -->
+        <section class="view-panel active" id="view-overview">
+          <!-- End-to-End Pipeline Flow (Slide 11/10) -->
+          <div class="pipeline-bar" aria-label="End-to-end export workflow">
+            <button class="pipeline-step" data-jump="discovery">
+              <span class="pipeline-dot navy">1</span>
+              <span class="pipeline-meta"><strong>Discover</strong><span id="pipeDiscover">10 methods</span></span>
+            </button>
+            <span class="pipeline-arrow">→</span>
+            <button class="pipeline-step" data-jump="buyers">
+              <span class="pipeline-dot blue">2</span>
+              <span class="pipeline-meta"><strong>Extract</strong><span id="pipeExtract">0 records</span></span>
+            </button>
+            <span class="pipeline-arrow">→</span>
+            <button class="pipeline-step" data-jump="validation">
+              <span class="pipeline-dot teal">3</span>
+              <span class="pipeline-meta"><strong>Validate</strong><span id="pipeValidate">0 valid</span></span>
+            </button>
+            <span class="pipeline-arrow">→</span>
+            <button class="pipeline-step" data-jump="classify">
+              <span class="pipeline-dot amber">4</span>
+              <span class="pipeline-meta"><strong>Classify</strong><span id="pipeClassify">0 B2B</span></span>
+            </button>
+            <span class="pipeline-arrow">→</span>
+            <button class="pipeline-step" data-jump="campaign">
+              <span class="pipeline-dot blue">5</span>
+              <span class="pipeline-meta"><strong>Send</strong><span id="pipeSend">0 sent</span></span>
+            </button>
+            <span class="pipeline-arrow">→</span>
+            <button class="pipeline-step" data-jump="dedupe">
+              <span class="pipeline-dot teal">6</span>
+              <span class="pipeline-meta"><strong>Track</strong><span id="pipeTrack">0 blocked</span></span>
+            </button>
+          </div>
+
+          <!-- 3 Hero KPI Cards (echoing Slide 11/10's amber/teal/blue cards) -->
+          <div class="kpi-hero-grid">
+            <div class="kpi-hero amber">
+              <div class="kpi-orb amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div class="kpi-body">
+                <div class="kpi-label">Total Buyers (buyers.csv)</div>
+                <div class="kpi-value" id="kpiTotalBuyers">0</div>
+                <div class="kpi-sub" id="kpiCountriesSub">0 countries • 0 ready to contact</div>
+              </div>
+            </div>
+
+            <div class="kpi-hero teal">
+              <div class="kpi-orb teal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div class="kpi-body">
+                <div class="kpi-label">Valid &amp; Usable Emails</div>
+                <div class="kpi-value" id="kpiValidEmails">0</div>
+                <div class="kpi-sub" id="kpiValidRateSub">0% syntax pass rate</div>
+              </div>
+            </div>
+
+            <div class="kpi-hero blue">
+              <div class="kpi-orb blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              </div>
+              <div class="kpi-body">
+                <div class="kpi-label">Business Buyers (AI Qualified)</div>
+                <div class="kpi-value" id="kpiBusinessBuyers">0</div>
+                <div class="kpi-sub" id="kpiBusinessSub">B2B priority leads</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary KPIs -->
+          <div class="kpi-sub-grid">
+            <div class="kpi-mini teal">
+              <span>Emails Sent (sent_log.csv)</span>
+              <strong id="kpiSentTotal">0</strong>
+            </div>
+            <div class="kpi-mini blue">
+              <span>Replies Recorded</span>
+              <strong id="kpiRepliesTotal">0</strong>
+            </div>
+            <div class="kpi-mini amber">
+              <span>Needs Manual Review</span>
+              <strong id="kpiReviewTotal">0</strong>
+            </div>
+            <div class="kpi-mini red">
+              <span>Duplicates Prevented</span>
+              <strong id="kpiDupPrevented">0</strong>
+            </div>
+          </div>
+
+          <!-- Main Analytics Row -->
+          <div class="grid-2-1">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Buyer Discovery &amp; Outreach Trend</h2>
+                  <p class="card-subtitle">Teal trend line with amber milestone markers — cumulative buyers &amp; outreach activity</p>
+                  <div class="teal-rule"></div>
+                </div>
+                <div class="segmented" id="trendRangeSwitch">
+                  <button data-range="14">14D</button>
+                  <button data-range="30" class="active">30D</button>
+                  <button data-range="all">All</button>
+                </div>
+              </div>
+              <div class="chart-box" id="trendChartContainer">
+                <div class="chart-tooltip" id="trendTooltip"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Qualification Funnel</h2>
+                  <p class="card-subtitle">From raw extraction to outreach history</p>
+                  <div class="teal-rule"></div>
+                </div>
+              </div>
+              <div class="funnel-list" id="overviewFunnel"></div>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Lead Sources</h2>
+                  <p class="card-subtitle">Automated &amp; manual export channels</p>
+                </div>
+              </div>
+              <div class="bar-list" id="sourceBreakdown"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Top Target Countries</h2>
+                  <p class="card-subtitle">Buyer distribution by market</p>
+                </div>
+              </div>
+              <div class="bar-list" id="countryBreakdown"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Quick Actions</h2>
+                  <p class="card-subtitle">Run pipeline tasks in one click</p>
+                </div>
+              </div>
+              <div class="quick-grid">
+                <button class="quick-btn" id="qaValidate">
+                  <span class="quick-icon" style="background: var(--teal);">✓</span>
+                  <div><strong>Validate Emails</strong><span>Check syntax &amp; typos</span></div>
+                </button>
+                <button class="quick-btn" id="qaClassify">
+                  <span class="quick-icon" style="background: var(--blue);">AI</span>
+                  <div><strong>Classify Buyers</strong><span>B2B vs Individual</span></div>
+                </button>
+                <button class="quick-btn" id="qaExportBuyers">
+                  <span class="quick-icon" style="background: var(--navy);">↓</span>
+                  <div><strong>buyers.csv</strong><span>Download records</span></div>
+                </button>
+                <button class="quick-btn" id="qaExportSent">
+                  <span class="quick-icon" style="background: var(--amber);">↓</span>
+                  <div><strong>sent_log.csv</strong><span>Download history</span></div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recent Pipeline Activity</h2>
+                <p class="card-subtitle">Audit feed of extractions, validations, AI classifications, deduplications, and sends</p>
+              </div>
+            </div>
+            <div class="activity-list" id="activityFeed"></div>
+          </div>
+        </section>
+
+        <!-- ===================== VIEW 2: BUYER DISCOVERY ===================== -->
+        <section class="view-panel" id="view-discovery">
+          <div class="grid-1-1">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">1. Buyer Discovery Query Builder</h2>
+                  <p class="card-subtitle">Build targeted queries for LinkedIn, Google Maps, Search &amp; ImportYeti</p>
+                  <div class="teal-rule"></div>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="discProduct">Product Focus</label>
+                  <select id="discProduct">
+                    <option value="singing bowls">Singing Bowls</option>
+                    <option value="home decor">Home Decor</option>
+                    <option value="lamps">Lamps &amp; Lighting</option>
+                    <option value="brass decor">Brass Decor</option>
+                    <option value="wellness accessories">Wellness Accessories</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="discCountry">Target Country</label>
+                  <select id="discCountry">
+                    <option value="United States">United States</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="Germany">Germany</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Australia">Australia</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="discCity">State / City (for Maps drill-down)</label>
+                  <input type="text" id="discCity" value="Houston, Texas" placeholder="e.g., Houston, Texas" />
+                </div>
+                <div class="field">
+                  <label for="discBuyerType">Target Buyer Type</label>
+                  <select id="discBuyerType">
+                    <option value="showrooms">Showrooms</option>
+                    <option value="importers">Importers</option>
+                    <option value="wholesalers">Wholesalers</option>
+                    <option value="distributors">Distributors</option>
+                    <option value="wellness stores">Wellness Stores</option>
+                    <option value="retailers">Retailers</option>
+                  </select>
+                </div>
+              </div>
+              <div class="btn-group" style="margin-top: 16px;">
+                <button class="btn btn-teal" id="addSampleBatchBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Simulate Discovery Batch (+3 Leads)
+                </button>
+                <button class="btn btn-outline" id="gotoExtractorFromDiscovery">Open Extractor &amp; Paste Text →</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Ready-to-Run Search Queries</h2>
+                  <p class="card-subtitle">Copy or open directly in a new tab (manual export tricks from the video)</p>
+                </div>
+              </div>
+              <div id="generatedQueries"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Manual Export Playbook (10 Methods)</h2>
+                <p class="card-subtitle">Interactive checklist covering LinkedIn, Google Maps, ImportYeti, Trade Shows &amp; B2B Directories</p>
+                <div class="teal-rule"></div>
+              </div>
+              <span class="badge teal" id="playbookProgressBadge">0 / 10 completed</span>
+            </div>
+            <div class="playbook-grid" id="playbookGrid"></div>
+          </div>
+        </section>
+
+        <!-- ===================== VIEW 3: BUYERS & EXTRACTOR ===================== -->
+        <section class="view-panel" id="view-buyers">
+          <div class="grid-1-1">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">CSV Upload (buyers.csv)</h2>
+                  <p class="card-subtitle">Import exported lead spreadsheets with automatic column mapping</p>
+                </div>
+              </div>
+              <div class="dropzone" id="csvDropzone">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#129E8B" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <strong>Drop buyers.csv here or click to browse</strong>
+                <span>Supports headers like name, company, email, phone, website, country, source</span>
+              </div>
+              <div class="btn-group" style="margin-top: 12px;">
+                <button class="btn btn-outline btn-sm" id="downloadBuyersTemplateBtn">Download CSV Template</button>
+                <button class="btn btn-primary btn-sm" id="addBuyerOpenModalBtn">+ Add Buyer Manually</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">2. Quick Text Data Extractor</h2>
+                  <p class="card-subtitle">Paste raw contact text from websites, LinkedIn, or Maps to extract structured fields</p>
+                </div>
+              </div>
+              <textarea id="rawExtractInput" placeholder="Paste contact snippets here... Example:&#10;Maya Lin - Lotus Decor Showroom&#10;Email: maya.lin@lotusdecor.example | Phone: +1 (713) 555-0199&#10;https://lotusdecor.example - Houston, TX"></textarea>
+              <div class="btn-group" style="margin-top: 10px; align-items: center;">
+                <select id="extractDefaultCountry" style="width: 150px;">
+                  <option value="United States">United States</option>
+                  <option value="United Kingdom">United Kingdom</option>
+                  <option value="Germany">Germany</option>
+                  <option value="Canada">Canada</option>
+                  <option value="Australia">Australia</option>
+                </select>
+                <select id="extractDefaultSource" style="width: 140px;">
+                  <option value="Website">Website</option>
+                  <option value="Google Maps">Google Maps</option>
+                  <option value="LinkedIn">LinkedIn</option>
+                  <option value="ImportYeti">ImportYeti</option>
+                  <option value="Directory">Directory</option>
+                </select>
+                <button class="btn btn-teal btn-sm" id="runTextExtractBtn">Extract &amp; Add to Buyers</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Buyers Database (<code>buyers.csv</code>)</h2>
+                <p class="card-subtitle" id="buyersTableCountLabel">Showing 0 records</p>
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-danger btn-sm" id="deleteSelectedBtn" disabled>Delete Selected (<span id="selectedCount">0</span>)</button>
+                <button class="btn btn-primary btn-sm" id="exportBuyersCsvBtn">Export buyers.csv</button>
+              </div>
+            </div>
+
+            <div class="table-toolbar">
+              <div class="filter-row">
+                <input type="search" id="buyerSearch" placeholder="Search name, company, email, domain..." />
+                <select id="filterCountry"><option value="">All Countries</option></select>
+                <select id="filterSource"><option value="">All Sources</option></select>
+                <select id="filterValidation">
+                  <option value="">All Validation</option>
+                  <option value="valid">Valid Format</option>
+                  <option value="role">Role-Based</option>
+                  <option value="invalid">Invalid</option>
+                  <option value="pending">Pending</option>
+                </select>
+                <select id="filterClassification">
+                  <option value="">All Classes</option>
+                  <option value="business">Business Buyer</option>
+                  <option value="individual">Individual Buyer</option>
+                  <option value="review">Needs Review</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width: 34px;"><input type="checkbox" id="selectAllBuyers" aria-label="Select all" /></th>
+                    <th class="sortable" data-sort="company_name">Buyer / Company</th>
+                    <th class="sortable" data-sort="email">Email &amp; Phone</th>
+                    <th class="sortable" data-sort="country">Market</th>
+                    <th class="sortable" data-sort="source">Source</th>
+                    <th>Validation</th>
+                    <th>AI Class</th>
+                    <th>Sent Status</th>
+                    <th style="width: 110px;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="buyersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== VIEW 4: EMAIL VALIDATION ===================== -->
+        <section class="view-panel" id="view-validation">
+          <div class="notice info">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <div><strong>Validation Note (Slide 05/10):</strong> Syntax &amp; formatting checks filter malformed emails, typos (e.g. <code>gmial.com</code>), consecutive dots, and missing <code>@</code> symbols. Syntax checks alone do <strong>not</strong> guarantee live inbox existence — verify high-value domains with MX/SMTP checks before large sends.</div>
+          </div>
+
+          <div class="kpi-sub-grid">
+            <div class="kpi-mini teal"><span>Valid Syntax</span><strong id="valValidCount">0</strong></div>
+            <div class="kpi-mini amber"><span>Role-Based (Review)</span><strong id="valRoleCount">0</strong></div>
+            <div class="kpi-mini red"><span>Malformed / Invalid</span><strong id="valInvalidCount">0</strong></div>
+            <div class="kpi-mini blue"><span>Duplicate Emails</span><strong id="valDupCount">0</strong></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">3. Email Validation Module</h2>
+                <p class="card-subtitle">Filter malformed addresses and apply one-click typo fixes</p>
+                <div class="teal-rule"></div>
+              </div>
+              <div class="btn-group">
+                <div class="segmented" id="valFilterSwitch">
+                  <button data-valfilter="all" class="active">All</button>
+                  <button data-valfilter="issues">Issues Only</button>
+                  <button data-valfilter="role">Role-Based</button>
+                  <button data-valfilter="valid">Valid</button>
+                </div>
+                <button class="btn btn-teal btn-sm" id="runValidationBtn">Run Validation on All</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Contact / Company</th>
+                    <th>Email Address</th>
+                    <th>Status</th>
+                    <th>Diagnostic Note</th>
+                    <th style="width: 170px;">Quick Fix</th>
+                  </tr>
+                </thead>
+                <tbody id="validationTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== VIEW 5: AI CLASSIFICATION ===================== -->
+        <section class="view-panel" id="view-classify">
+          <div class="notice amber" id="aiModeNotice">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div id="aiModeNoticeText"><strong>Built-in Heuristic Mode:</strong> No Gemini API key configured. Classification uses corporate domain, buyer title, and B2B keyword rules locally. Add a Gemini API key in <strong>Settings</strong> to call Gemini AI directly.</div>
+          </div>
+
+          <div class="kpi-sub-grid">
+            <div class="kpi-mini blue"><span>Business Buyers (B2B)</span><strong id="clsBizCount">0</strong></div>
+            <div class="kpi-mini"><span>Individual Buyers</span><strong id="clsIndCount">0</strong></div>
+            <div class="kpi-mini amber"><span>Uncertain / Review</span><strong id="clsRevCount">0</strong></div>
+            <div class="kpi-mini teal"><span>Avg Confidence</span><strong id="clsAvgConf">0%</strong></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">4. Gemini AI Classification &amp; Manual Review Queue</h2>
+                <p class="card-subtitle">Prioritize B2B buyers vs individual inquiries; manually override uncertain contacts</p>
+                <div class="teal-rule"></div>
+              </div>
+              <div class="btn-group">
+                <div class="segmented" id="clsFilterSwitch">
+                  <button data-clsfilter="all" class="active">All</button>
+                  <button data-clsfilter="review">Needs Review</button>
+                  <button data-clsfilter="business">Business</button>
+                  <button data-clsfilter="individual">Individual</button>
+                </div>
+                <button class="btn btn-blue btn-sm" id="runClassifyBtn">Run AI Classification</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Contact / Company</th>
+                    <th>Domain / Source</th>
+                    <th>Classification</th>
+                    <th>Confidence</th>
+                    <th>Reasoning</th>
+                    <th style="width: 195px;">Manual Override</th>
+                  </tr>
+                </thead>
+                <tbody id="classifyTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== VIEW 6: CAMPAIGN & PDF ===================== -->
+        <section class="view-panel" id="view-campaign">
+          <div class="notice teal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <div><strong>Gmail Safety Notice:</strong> This browser app has no backend OAuth mail server attached. <strong>Simulate Campaign Send</strong> logs outreach safely into <code>sent_log.csv</code> so you can test deduplication &amp; reporting; use <strong>Open Gmail Draft</strong> or <strong>Export Mail-Merge CSV</strong> for real sending.</div>
+          </div>
+
+          <div class="grid-1-1">
+            <!-- Composer -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">5. Gmail Sender Composer</h2>
+                  <p class="card-subtitle">Personalized template with merge tokens &amp; anti-spam rules</p>
+                  <div class="teal-rule"></div>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="campSubject">Subject Line</label>
+                  <input type="text" id="campSubject" value="Handcrafted {{product_focus}} — Direct Wholesale Catalog for {{company_name}}" />
+                </div>
+                <div class="field full">
+                  <label for="campBody">Email Body</label>
+                  <textarea id="campBody" style="min-height: 155px;">Hello {{contact_name}},
+
+I hope you are doing well! We noticed {{company_name}} in {{country}} and wanted to share our latest handcrafted {{product_focus}} export collection directly from our workshop in {{origin_country}}.
+
+We have attached our lightweight Product Presentation PDF featuring our bestselling hammered singing bowls, artisan brass decor, MOQ tiers, and wholesale FOB pricing.
+
+Would you like us to send our sample price sheet or arrange a quick introduction call?
+
+{{signature}}</textarea>
+                  <span class="hint">Tokens: <code>{{contact_name}}</code> <code>{{company_name}}</code> <code>{{country}}</code> <code>{{product_focus}}</code> <code>{{origin_country}}</code> <code>{{signature}}</code></span>
+                </div>
+              </div>
+
+              <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
+                <label class="checkbox-row"><input type="checkbox" id="optSkipDuplicates" checked /> Skip duplicates &amp; emails already in <code>sent_log.csv</code></label>
+                <label class="checkbox-row"><input type="checkbox" id="optSkipSameDomain" /> Also skip companies whose website domain was already emailed</label>
+                <label class="checkbox-row"><input type="checkbox" id="optOnlyBusiness" checked /> Only target Business Buyers (exclude Individual &amp; Review)</label>
+                <label class="checkbox-row"><input type="checkbox" id="optSkipInvalid" checked /> Exclude invalid email formats &amp; unsubscribed contacts</label>
+                <label class="checkbox-row"><input type="checkbox" id="optIncludePdf" checked /> Attach Product Presentation PDF</label>
+              </div>
+            </div>
+
+            <!-- Live Preview + PDF Attachment (Module 6) -->
+            <div>
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">6. Product Presentation PDF</h2>
+                    <p class="card-subtitle">Attach a lightweight PDF introducing singing bowls, variations &amp; company info</p>
+                  </div>
+                  <button class="btn btn-outline btn-sm" id="previewBrochureBtn">Preview / Print PDF</button>
+                </div>
+                <div class="dropzone" id="pdfDropzone" style="padding: 14px;">
+                  <strong id="pdfFileLabel">Singing_Bowls_Catalog_2026.pdf (Built-in Demo Brochure)</strong>
+                  <span id="pdfSizeLabel">Lightweight preview • 1.2 MB recommended limit (&le; 5 MB)</span>
+                </div>
+                <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" hidden />
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Live Email Preview</h2>
+                    <p class="card-subtitle">Rendered with first eligible buyer</p>
+                  </div>
+                  <button class="btn btn-outline btn-sm" id="openGmailDraftBtn">Open Mail Draft</button>
+                </div>
+                <div class="email-preview-box">
+                  <div class="email-preview-head">
+                    <div><strong>To:</strong> <span id="prevTo">—</span></div>
+                    <div><strong>Subject:</strong> <span id="prevSubject">—</span></div>
+                  </div>
+                  <div class="email-preview-body" id="prevBody">—</div>
+                  <div class="email-preview-attach" id="prevAttachRow">
+                    <span>Attachment: <strong id="prevPdfName">Singing_Bowls_Catalog_2026.pdf</strong></span>
+                    <span class="badge teal">Ready</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pre-Flight Queue -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Pre-Flight Recipient Queue</h2>
+                <p class="card-subtitle" id="queueSummaryText">0 eligible • 0 skipped</p>
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-outline btn-sm" id="exportMailMergeBtn">Export Eligible CSV</button>
+                <button class="btn btn-teal" id="launchCampaignBtn">Simulate Campaign Send</button>
+              </div>
+            </div>
+            <div id="campaignProgressBox" style="display: none; margin-bottom: 14px;">
+              <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:600; color:var(--navy);">
+                <span id="campaignProgressText">Sending...</span>
+                <span id="campaignProgressPct">0%</span>
+              </div>
+              <div class="progress-wrap"><div class="progress-fill" id="campaignProgressFill" style="width:0%"></div></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Buyer / Company</th>
+                    <th>Email</th>
+                    <th>Country</th>
+                    <th>Class</th>
+                    <th>Queue Status</th>
+                  </tr>
+                </thead>
+                <tbody id="queueTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== VIEW 7: DEDUPE & SENT LOG ===================== -->
+        <section class="view-panel" id="view-dedupe">
+          <div class="grid-1-1">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">8. Live Duplicate Prevention Check</h2>
+                  <p class="card-subtitle">Check any email or website domain against <code>buyers.csv</code> &amp; <code>sent_log.csv</code></p>
+                  <div class="teal-rule"></div>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="dupCheckInput">Email Address or Website Domain</label>
+                  <input type="text" id="dupCheckInput" placeholder="e.g., m.sterling@hudsonimporters.example or lonestar-decor.example" />
+                </div>
+              </div>
+              <div id="dupCheckResult" style="margin-top: 12px;"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Detected Duplicate Groups</h2>
+                  <p class="card-subtitle">Repeated emails or shared company domains in <code>buyers.csv</code></p>
+                </div>
+                <button class="btn btn-amber btn-sm" id="autoDedupeBtn">Remove Exact Email Duplicates</button>
+              </div>
+              <div id="duplicateGroupsContainer"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">7. Email Outreach History (<code>sent_log.csv</code>)</h2>
+                <p class="card-subtitle" id="sentLogSummary">0 audit records</p>
+              </div>
+              <div class="btn-group">
+                <input type="search" id="sentSearch" placeholder="Search sent log..." style="width: 210px;" />
+                <button class="btn btn-outline btn-sm" id="importSentCsvBtn">Import sent_log.csv</button>
+                <input type="file" id="sentCsvInput" accept=".csv,text/csv" hidden />
+                <button class="btn btn-primary btn-sm" id="exportSentCsvBtn">Export sent_log.csv</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Log ID</th>
+                    <th>Timestamp</th>
+                    <th>Recipient / Company</th>
+                    <th>Email &amp; Domain</th>
+                    <th>Subject &amp; PDF</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="sentLogTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== VIEW 8: SETTINGS ===================== -->
+        <section class="view-panel" id="view-settings">
+          <div class="grid-1-1">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Company &amp; Sender Profile</h2>
+                  <p class="card-subtitle">Used in email merge tokens and Product Presentation PDF</p>
+                  <div class="teal-rule"></div>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="setCompanyName">Company Name</label>
+                  <input type="text" id="setCompanyName" />
+                </div>
+                <div class="field">
+                  <label for="setSenderName">Sender Name</label>
+                  <input type="text" id="setSenderName" />
+                </div>
+                <div class="field">
+                  <label for="setSenderEmail">Sender Gmail / Email</label>
+                  <input type="email" id="setSenderEmail" />
+                </div>
+                <div class="field">
+                  <label for="setProductFocus">Default Product Focus</label>
+                  <input type="text" id="setProductFocus" />
+                </div>
+                <div class="field">
+                  <label for="setOriginCountry">Origin Country</label>
+                  <input type="text" id="setOriginCountry" />
+                </div>
+                <div class="field">
+                  <label for="setDefaultTarget">Default Target Country</label>
+                  <input type="text" id="setDefaultTarget" />
+                </div>
+                <div class="field full">
+                  <label for="setSignature">Email Signature</label>
+                  <textarea id="setSignature" style="min-height: 76px;"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Gmail Limits &amp; Gemini AI Config</h2>
+                  <p class="card-subtitle">Safety limits, anti-spam footer &amp; optional Gemini API key</p>
+                  <div class="teal-rule"></div>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="setDailyLimit">Daily Send Limit</label>
+                  <input type="number" id="setDailyLimit" min="1" max="500" />
+                </div>
+                <div class="field">
+                  <label for="setMaxPdfMb">Max PDF Warning (MB)</label>
+                  <input type="number" id="setMaxPdfMb" min="1" max="25" />
+                </div>
+                <div class="field full">
+                  <label class="checkbox-row"><input type="checkbox" id="setAppendUnsub" /> Automatically append unsubscribe footer</label>
+                </div>
+                <div class="field full">
+                  <label for="setUnsubText">Unsubscribe Footer Text</label>
+                  <input type="text" id="setUnsubText" />
+                </div>
+                <div class="field">
+                  <label for="setAiMode">Classification Engine</label>
+                  <select id="setAiMode">
+                    <option value="heuristic">Built-in Heuristic (Offline)</option>
+                    <option value="gemini">Live Gemini AI API</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="setGeminiModel">Gemini Model</label>
+                  <input type="text" id="setGeminiModel" placeholder="gemini-2.5-flash" />
+                </div>
+                <div class="field full">
+                  <label for="setGeminiKey">Gemini API Key (stored only in browser localStorage)</label>
+                  <input type="password" id="setGeminiKey" placeholder="Optional — AIza..." />
+                  <span class="hint">Never commit API keys into source files. If blank, the offline heuristic classifier runs automatically.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Save &amp; Data Management</h2>
+                <p class="card-subtitle">Persist settings or manage local CSV workspace backups</p>
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-teal" id="saveSettingsBtn">Save Settings</button>
+                <button class="btn btn-outline" id="exportBackupBtn">Export JSON Backup</button>
+                <button class="btn btn-outline" id="resetDemoBtn">Reset Demo Data</button>
+                <button class="btn btn-danger" id="clearAllDataBtn">Clear All Buyers</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Buyer Modal -->
+  <div class="modal-backdrop" id="buyerModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="buyerModalTitle">Add Buyer Record</h3>
+        <button class="modal-close" id="closeBuyerModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editBuyerId" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="fContactName">Contact / Buyer Name *</label>
+            <input type="text" id="fContactName" required />
+          </div>
+          <div class="field">
+            <label for="fCompanyName">Company Name *</label>
+            <input type="text" id="fCompanyName" required />
+          </div>
+          <div class="field">
+            <label for="fEmail">Email Address *</label>
+            <input type="text" id="fEmail" placeholder="buyer@company.com" required />
+          </div>
+          <div class="field">
+            <label for="fPhone">Phone / Contact Number</label>
+            <input type="text" id="fPhone" placeholder="+1 (713) 555-0100" />
+          </div>
+          <div class="field">
+            <label for="fWebsite">Website URL</label>
+            <input type="url" id="fWebsite" placeholder="https://company.com" />
+          </div>
+          <div class="field">
+            <label for="fCountry">Country</label>
+            <input type="text" id="fCountry" value="United States" />
+          </div>
+          <div class="field">
+            <label for="fCityState">City / State</label>
+            <input type="text" id="fCityState" placeholder="Houston, TX" />
+          </div>
+          <div class="field">
+            <label for="fSource">Discovery Source</label>
+            <select id="fSource">
+              <option value="Google Maps">Google Maps</option>
+              <option value="LinkedIn">LinkedIn</option>
+              <option value="ImportYeti">ImportYeti</option>
+              <option value="Trade Show">Trade Show</option>
+              <option value="Thomasnet">Thomasnet</option>
+              <option value="Faire">Faire</option>
+              <option value="Directory">Directory</option>
+              <option value="Website">Website</option>
+              <option value="CSV Import">CSV Import</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fBuyerType">Buyer Type</label>
+            <select id="fBuyerType">
+              <option value="Showroom">Showroom</option>
+              <option value="Importer">Importer</option>
+              <option value="Wholesaler">Wholesaler</option>
+              <option value="Distributor">Distributor</option>
+              <option value="Wellness Store">Wellness Store</option>
+              <option value="Retailer">Retailer</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fClassification">Classification</label>
+            <select id="fClassification">
+              <option value="business">Business Buyer (B2B)</option>
+              <option value="individual">Individual Buyer</option>
+              <option value="review">Needs Manual Review</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="fNotes">Notes</label>
+            <textarea id="fNotes" style="min-height: 68px;"></textarea>
+          </div>
+          <div class="field full">
+            <label class="checkbox-row"><input type="checkbox" id="fUnsubscribed" /> Unsubscribed / Do Not Contact</label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" id="cancelBuyerModal">Cancel</button>
+        <button class="btn btn-teal" id="saveBuyerBtn">Save Buyer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Presentation PDF Preview Modal (Slide 08/10) -->
+  <div class="modal-backdrop" id="brochureModal">
+    <div class="modal wide">
+      <div class="modal-head">
+        <h3>Product Presentation PDF Preview (Slide 08/10)</h3>
+        <button class="modal-close" id="closeBrochureModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="brochure-sheet" id="brochurePrintArea">
+          <div class="brochure-hero">
+            <div>
+              <h2 id="brochureCompany">Artisan Sound &amp; Decor Exports</h2>
+              <p id="brochureSubtitle">Direct Manufacturer &amp; Exporter of Handcrafted Singing Bowls, Brass Lamps &amp; Home Decor — Tailored for International Importers, Wholesalers &amp; Showrooms.</p>
+            </div>
+            <div style="text-align:right; font-size:0.78rem; color:#f3b84b; font-weight:700;">
+              <div>EXPORT CATALOG 2026</div>
+              <div style="color:#82f0df; margin-top:4px;">Lightweight PDF Deck</div>
+            </div>
+          </div>
+          <div class="brochure-body">
+            <h3 style="margin:0; color:var(--navy); font-size:1rem;">Featured Product Variations</h3>
+            <div class="teal-rule"></div>
+            <div class="brochure-products">
+              <div class="brochure-product-card">
+                <strong>Hand-Hammered Singing Bowls</strong>
+                <span>7-metal traditional &amp; antique matte finishes. Sizes 4"–14". Ideal for wellness studios, yoga retailers, and sound therapy distributors.</span>
+              </div>
+              <div class="brochure-product-card">
+                <strong>Etched Meditation Sets</strong>
+                <span>Gift-ready boxed sets with wooden mallet, silk cushion, and brocade pouch. Custom logo engraving for wholesale private labels.</span>
+              </div>
+              <div class="brochure-product-card">
+                <strong>Artisan Brass Home Decor &amp; Lamps</strong>
+                <span>Handcrafted tabletop lamps, incense burners, and accent pieces curated for boutique home decor showrooms and importers.</span>
+              </div>
+            </div>
+            <div class="grid-3" style="gap:12px; margin-top:12px;">
+              <div class="funnel-item" style="display:block;">
+                <strong style="color:var(--navy); font-size:0.8rem;">Sample MOQ</strong>
+                <div style="font-size:0.76rem; color:var(--text-muted); margin-top:3px;">Trial packs from 25–50 units; full wholesale tiers available.</div>
+              </div>
+              <div class="funnel-item" style="display:block;">
+                <strong style="color:var(--navy); font-size:0.8rem;">Production Lead Time</strong>
+                <div style="font-size:0.76rem; color:var(--text-muted); margin-top:3px;">14–21 business days with export-grade protective packaging.</div>
+              </div>
+              <div class="funnel-item" style="display:block;">
+                <strong style="color:var(--navy); font-size:0.8rem;">Export Contact</strong>
+                <div style="font-size:0.76rem; color:var(--text-muted); margin-top:3px;" id="brochureContact">exports@artisansound-demo.example</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" id="closeBrochureBtn">Close</button>
+        <button class="btn btn-primary" id="printBrochureBtn">Print / Save as PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

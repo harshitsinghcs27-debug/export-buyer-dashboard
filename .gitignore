@@ -1,0 +1,17 @@
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Environment / secrets (never commit API keys)
+.env
+.env.*
+*.key
+*.pem
+
+# Temporary files & logs
+*.log
+*.tmp
+chrome-shot-profile/
